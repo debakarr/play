@@ -1,0 +1,1 @@
+import{l as o}from"./painted-Ceh3D0ps.js";import{p as b}from"./painted-Ceh3D0ps.js";import"./GLTFLoader-ChPv-SnJ.js";import"./three.module-BdMZo7zQ.js";import"./stone-BlCb-SjE.js";import"./rng-Co_vHkpO.js";const r="/play/assets/harbor-8LUomro-.glb",a="/play/assets/kraken-svE7QUpX.glb",{ready:m,model:i}=o([r,a]);export{i as model,m as modelsReady,b as paintMaterial};

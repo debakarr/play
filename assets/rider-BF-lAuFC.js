@@ -1,0 +1,10 @@
+import{G as M,m as B}from"./GLTFLoader-ChPv-SnJ.js";import{Color as C,BufferAttribute as x,Matrix4 as b,Vector3 as v,Quaternion as P,SkinnedMesh as y,Skeleton as G}from"./three.module-BdMZo7zQ.js";async function R(a,o,F,A){const{scene:m}=await new M().loadAsync(a);m.updateMatrixWorld(!0);let i=[];const c=[];m.traverse(t=>{t.userData.slots&&(i=JSON.parse(t.userData.slots)),t instanceof y&&c.push(t)});const d=i.map(([,,t])=>new C(t)),h=B(c.map(({geometry:t})=>{const e=t.getAttribute("_slot"),l=t.getAttribute("_shade"),w=new Float32Array(e.count*3),f=new Float32Array(e.count);for(let n=0;n<e.count;n++){const r=Math.round(e.getX(n)),u=.4+.6*l.getX(n);w.set([d[r].r*u,d[r].g*u,d[r].b*u],n*3),f[n]=A[i[r][0]]??0}t.setAttribute("color",new x(w,3)),t.setAttribute("shine",new x(f,1));for(const n of Object.keys(t.attributes))["position","normal","color","shine","skinIndex","skinWeight"].includes(n)||t.deleteAttribute(n);return t}));h.rotateY(Math.PI);const{bones:p}=c[0].skeleton,g=new b,S=new v(1,1,1),k=p.map(t=>{const e=new v().setFromMatrixPosition(t.matrixWorld),l=new P().setFromAxisAngle(new v(0,0,1),o[t.name].turn??0);return g.compose(e.set(-e.x,e.y,-e.z),l,S).clone().invert()}),s=new y(h,F);return s.bind(new G(p.map(t=>o[t.name].node),k),new b),s.castShadow=s.receiveShadow=!0,s.frustumCulled=!1,s}const V={vertexHead:"attribute float shine; varying float vShine; varying vec3 vBody; varying vec3 vRest;",vertex:"vShine = shine; vBody = position; vRest = normal;",normal:(a,o)=>`
+    {
+      vec3 rest = normalize(vRest);
+      float h = (stone(vBody / ${o.toFixed(3)}, rest).b + 0.3 * stone(vBody / ${(o*.31).toFixed(3)}, rest).b) * ${a.toFixed(5)} * (1.0 - smoothstep(0.0, 0.3, vShine));
+      vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPosition);
+      vec3 r1 = cross(py, normal), r2 = cross(normal, px);
+      float det = dot(px, r1);
+      vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+      normal = normalize(abs(det) * normal - grad);
+    }`};export{V as C,R as d};
